@@ -1,0 +1,42 @@
+{
+  "name": "safe-app",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "start:staging": "EXPO_PUBLIC_APP_ENV=staging expo start",
+    "start:prod": "EXPO_PUBLIC_APP_ENV=production expo start"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "expo": "~54.0.33",
+    "expo-constants": "~18.0.13",
+    "expo-document-picker": "^55.0.13",
+    "expo-file-system": "^55.0.17",
+    "expo-haptics": "~15.0.8",
+    "expo-image-picker": "^55.0.19",
+    "expo-linking": "~8.0.11",
+    "expo-notifications": "^0.32.16",
+    "expo-print": "^55.0.13",
+    "expo-secure-store": "~15.0.8",
+    "expo-sharing": "^55.0.18",
+    "expo-speech": "^55.0.13",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-dom": "^19.1.0",
+    "react-native": "0.81.5",
+    "react-native-web": "^0.21.0",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "@types/uuid": "^10.0.0",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}
