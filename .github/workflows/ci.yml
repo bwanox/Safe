@@ -1,0 +1,45 @@
+name: SAFE CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            safe-app/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install app dependencies
+        working-directory: safe-app
+        run: npm ci
+
+      - name: Frontend typecheck
+        working-directory: safe-app
+        run: npm run typecheck
+
+      - name: Backend unit suite
+        working-directory: backend
+        run: npm run test:unit
+
+      - name: Privacy and config scan
+        run: |
+          ! rg -n \
+            -g '!backend/node_modules/**' \
+            -g '!safe-app/node_modules/**' \
+            "your-production-url|192\.168\.|conversations never leave your device|No tracking|No analytics|Files ma kaytb3tush|stored only on your device" \
+            safe-app backend README.md docs
